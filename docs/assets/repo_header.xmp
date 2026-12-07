@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+SPDX-License-Identifier: AGPL-3.0-or-later
+Commercial license available
+© Concepts 1996–2026 Miroslav Šotek. All rights reserved.
+© Code 2020–2026 Miroslav Šotek. All rights reserved.
+ORCID: 0009-0009-3560-0851
+Contact: www.anulum.li | protoscience@anulum.li
+SCPN-MAGNETIC-CUSP-CORE — README illustration metadata
+-->
+<x:xmpmeta xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:x="adobe:ns:meta/">
+  <rdf:RDF>
+    <rdf:Description rdf:about="">
+      <dc:title>
+        <rdf:Alt>
+          <rdf:li xml:lang="x-default">SCPN-MAGNETIC-CUSP-CORE — technical illustration</rdf:li>
+        </rdf:Alt>
+      </dc:title>
+      <dc:description>
+        <rdf:Alt>
+          <rdf:li xml:lang="x-default">Opposing field-line bundles form magnetic cusps around a central region.</rdf:li>
+        </rdf:Alt>
+      </dc:description>
+      <dc:subject>
+        <rdf:Bag>
+          <rdf:li>SCPN-MAGNETIC-CUSP-CORE</rdf:li>
+          <rdf:li>SCPN Reactor Systems</rdf:li>
+          <rdf:li>fusion device</rdf:li>
+          <rdf:li>AI-generated scientific illustration</rdf:li>
+        </rdf:Bag>
+      </dc:subject>
+      <dc:identifier>urn:sha256:41438f6bdcad7cb274589e60d8d4c34ae66a11af1353b183c6f0d59fcfb7a6c3</dc:identifier>
+      <dc:source>Original illustration urn:sha256:3495745443ed725d77831694bc54b43dd25201bdafc97c1d501a961dd0533740. Official color emblem urn:sha256:3c0c4830645783355c9da10bc2bf874ce595df002a0f466f48c0559449c1a4f4.</dc:source>
+      <dc:type>Illustration</dc:type>
+      <dc:format>image/png</dc:format>
+    </rdf:Description>
+  </rdf:RDF>
+</x:xmpmeta>

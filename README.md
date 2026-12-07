@@ -10,7 +10,7 @@ SCPN Magnetic Cusp Core — README
 
 <div align="center">
   <img src="docs/assets/repo_header.png"
-       alt="SCPN Magnetic Cusp Core — Opposed Currents, Central Null">
+       alt="Opposing field-line bundles form magnetic cusps around a central region.">
 </div>
 
 # SCPN Magnetic Cusp Core
@@ -23,6 +23,7 @@ SCPN Magnetic Cusp Core — README
 [![License: AGPL-3.0-or-later](https://img.shields.io/badge/License-AGPL--3.0--or--later-blue.svg)](LICENSE)
 [![Commercial license available](https://img.shields.io/badge/Commercial_license-available-success.svg)](mailto:protoscience@anulum.li?subject=SCPN%20Magnetic%20Cusp%20Core%20Commercial%20License)
 [![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/anulum)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-anulum-ffdd00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/anulum)
 
 Governed device-family repository for magnetic-cusp fusion systems within
 the SCPN Reactor Systems Research Group. This repository is the designated
@@ -92,6 +93,70 @@ artefact, and no parameter set describes or validates any real machine. Cusp-geo
 facets, not separate claims. No capability has reached any
 evidence-maturity state beyond `computational_prototype`.
 
+## Installation
+
+The package needs Python 3.12 or later and has no runtime dependencies. It is
+installed from this repository; it is not on PyPI yet.
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install "scpn-magnetic-cusp-core @ git+https://github.com/anulum/scpn-magnetic-cusp-core.git@v0.1.0"
+```
+
+For an environment whose every download is checked against a hash, install
+from a checkout of the release tag. The build back-end comes from its own
+hash-locked set first, and the package is then built without build
+isolation, so pip fetches nothing unhashed:
+
+```bash
+git clone --branch v0.1.0 https://github.com/anulum/scpn-magnetic-cusp-core.git
+cd scpn-magnetic-cusp-core
+python -m pip install --require-hashes -r requirements-build.txt
+python -m pip install --no-build-isolation --no-deps .
+```
+
+## Quick start
+
+Validate a synthetic spindle-cusp configuration and evaluate the on-axis
+field of one of its coils at the midplane between the pair, with the
+configured 10 kA, 0.4 m radius and 0.6 m separation. The parameter set
+describes no real machine; the registry pin is the one this repository
+binds to.
+
+```python
+from scpn_magnetic_cusp_core import configuration_from_record, loop_axis_field_t
+
+record = {
+    "identifier": "cusp",
+    "geometry": {
+        "kind": "spindle",
+        "coil_count": 2,
+        "coil_radius_m": 0.4,
+        "coil_separation_m": 0.6,
+    },
+    "drive": {"coil_current_ka": 10.0, "opposed_neighbour_currents": True},
+    "registry": {
+        "version": "1.0.0",
+        "digest_sha256": "786d9542ce76c56dd7748fa948b17efed6c073525e527ce90e6d5e29a2d00090",
+    },
+}
+configuration = configuration_from_record(record)
+print(configuration.digest_sha256())
+print(f"{loop_axis_field_t(current_ka=10.0, radius_m=0.4, axial_m=0.3) * 1e3:.2f} mT")
+```
+
+It prints the configuration digest and the single-loop field at the
+midplane:
+
+```text
+3a508cb9d7573481ff344ce0d413185b260e87e9d779cc94ac8ddaf4dcf0ea6e
+8.04 mT
+```
+
+`tests/test_readme_quick_start.py` runs this example and compares its output
+with the text above.
+
 ## Architecture
 
 The five-surface boundary and the position of this repository in the SCPN
@@ -129,8 +194,24 @@ REUSE 3.x (`REUSE.toml`).
 
 ## Citation
 
-Citation metadata is provided in [`CITATION.cff`](CITATION.cff). No release,
-version, or DOI exists yet; cite the repository state you inspected.
+Citation metadata is provided in [`CITATION.cff`](CITATION.cff). Version 0.1.0
+is the first release; its archive DOI is added here once Zenodo has issued it.
+
+<p align="center">
+  <a href="https://www.anulum.li">
+    <img src="docs/assets/protoscience_logo.png" height="44" alt="PROTOSCIENCE">
+  </a>
+  <br><br>
+  <a href="https://www.anulum.li">
+    <img src="docs/assets/anulum_logo.png" height="70" alt="ANULUM">
+  </a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://www.anulum.li">
+    <img src="docs/assets/fortis_studio_logo.jpg" height="70" alt="Fortis Studio">
+  </a>
+  <br>
+  <em>Developed by <a href="https://www.anulum.li">ANULUM</a> / Fortis Studio under PROTOSCIENCE</em>
+</p>
 
 ## Text and data mining reservation
 

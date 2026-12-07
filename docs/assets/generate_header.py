@@ -6,23 +6,23 @@
 # Contact: www.anulum.li | protoscience@anulum.li
 # SCPN Magnetic Cusp Core — repository header artwork generator
 
-"""Generate the three README header images (1280x640) for this repository.
+"""Generate the two alternative header images (1280x640) for this repository.
 
-Every image is original generated artwork derived from this repository's
-own domain surface — the spindle cusp with its defining central field
-null, the two owned coil classes, and the minimum-B magnitude map. The
-cusp field is computed from an opposed two-dimensional dipole pair, not
-hand-drawn. The right-hand text panel states only facts backed by the
-repository itself.
+Both images are original generated artwork derived from this repository's
+own domain surface — the two owned coil classes and the minimum-B
+magnitude map around the central field null. The cusp field is computed
+from an opposed two-dimensional dipole pair, not hand-drawn. The
+right-hand text panel states only facts backed by the repository itself.
 
 Outputs (written next to this script):
 
-- ``repo_header.png`` — the spindle cusp with streamlines, the central
-  null and the point/line cusps (used by ``README.md``).
 - ``repo_header_cusp_classes.png`` — spindle pair versus the
   picket-fence alternating array.
 - ``repo_header_minimum_b.png`` — the minimum-B magnitude map around
   the central null.
+
+The README header image ``repo_header.png`` is supplied artwork, described
+by ``repo_header.xmp``; this script does not write it.
 
 Generation-time tooling only: requires ``numpy`` and ``matplotlib``,
 which are deliberately not part of the pinned development lock. Run as
@@ -208,117 +208,6 @@ def _save(fig: Any, plt: Any, name: str) -> None:
     print(f"generated {target}")
 
 
-def generate_spindle_cusp() -> None:
-    """Generate ``repo_header.png``: the spindle cusp with streamlines."""
-    plt = _pyplot()
-    fig = plt.figure(figsize=(WIDTH_IN, HEIGHT_IN), dpi=DPI, facecolor=BG)
-    ax = _art_axes(fig)
-    ax.set_xlim(-2.9, 2.9)
-    ax.set_ylim(-1.45, 1.45)
-    ax.set_aspect("equal")
-
-    mesh_x, mesh_z, b_x, b_z = spindle_field(
-        nx=320, nz=200, span_x=2.9, span_z=1.45, separation=0.85
-    )
-    magnitude = np.sqrt(b_x**2 + b_z**2)
-    ax.contourf(
-        mesh_x,
-        mesh_z,
-        np.log10(magnitude + 1e-3),
-        levels=30,
-        cmap=_glow_cmap(),
-        alpha=0.8,
-    )
-    ax.streamplot(
-        mesh_x,
-        mesh_z,
-        b_x,
-        b_z,
-        color=CYAN,
-        linewidth=0.6,
-        density=1.1,
-        arrowsize=0.6,
-    )
-
-    for coil_z, marks in [(+0.85, ("x", "o")), (-0.85, ("o", "x"))]:
-        for coil_x, mark in zip((-0.62, 0.62), marks, strict=True):
-            ax.plot(
-                coil_x,
-                coil_z,
-                mark,
-                color=MAGENTA,
-                ms=9,
-                mew=2.0,
-                alpha=0.95,
-            )
-    ax.text(
-        -1.15,
-        0.85,
-        "opposed coil pair",
-        color=MAGENTA,
-        fontsize=8,
-        fontfamily="monospace",
-        ha="right",
-        alpha=0.9,
-    )
-
-    ax.plot(0, 0, "o", color="white", ms=6, mfc="none", mew=1.5, alpha=0.95)
-    ax.text(
-        0.12,
-        -0.16,
-        "B = 0",
-        color="white",
-        fontsize=8.5,
-        fontfamily="monospace",
-        alpha=0.9,
-    )
-
-    for cusp_z in (1.32, -1.32):
-        ax.annotate(
-            "",
-            xy=(0, cusp_z),
-            xytext=(0, cusp_z - np.sign(cusp_z) * 0.3),
-            arrowprops={"arrowstyle": "->", "color": RED, "lw": 1.2, "alpha": 0.85},
-        )
-    ax.text(
-        0.16,
-        1.18,
-        "point cusp",
-        color=RED,
-        fontsize=7.5,
-        fontfamily="monospace",
-        alpha=0.9,
-    )
-    for cusp_x in (2.45, -2.45):
-        ax.annotate(
-            "",
-            xy=(cusp_x + np.sign(cusp_x) * 0.32, 0),
-            xytext=(cusp_x, 0),
-            arrowprops={"arrowstyle": "->", "color": RED, "lw": 1.2, "alpha": 0.85},
-        )
-    ax.text(
-        1.95,
-        0.14,
-        "line cusp",
-        color=RED,
-        fontsize=7.5,
-        fontfamily="monospace",
-        alpha=0.9,
-    )
-
-    ax.text(
-        0,
-        -1.36,
-        "spindle cusp · opposed currents give a central field null",
-        color="#445566",
-        fontsize=7.5,
-        fontfamily="monospace",
-        ha="center",
-    )
-    _text_panel(fig, "Opposed Currents, Central Null")
-    _save(fig, plt, "repo_header.png")
-
-
 def generate_cusp_classes() -> None:
     """Generate ``repo_header_cusp_classes.png``: the two coil classes."""
     plt = _pyplot()
@@ -491,6 +380,5 @@ def generate_minimum_b() -> None:
 
 
 if __name__ == "__main__":
-    generate_spindle_cusp()
     generate_cusp_classes()
     generate_minimum_b()
