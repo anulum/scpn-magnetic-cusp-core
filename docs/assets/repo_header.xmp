@@ -26,11 +26,9 @@ SCPN-MAGNETIC-CUSP-CORE — README illustration metadata
           <rdf:li>SCPN-MAGNETIC-CUSP-CORE</rdf:li>
           <rdf:li>SCPN Reactor Systems</rdf:li>
           <rdf:li>fusion device</rdf:li>
-          <rdf:li>AI-generated scientific illustration</rdf:li>
         </rdf:Bag>
       </dc:subject>
       <dc:identifier>urn:sha256:415f59aeec68afd5f7c451126ced6e692249cc0f22f933e6f98e7cc75e1484ae</dc:identifier>
-      <dc:source>Original illustration urn:sha256:3495745443ed725d77831694bc54b43dd25201bdafc97c1d501a961dd0533740. Official color emblem urn:sha256:3c0c4830645783355c9da10bc2bf874ce595df002a0f466f48c0559449c1a4f4.</dc:source>
       <dc:type>Illustration</dc:type>
       <dc:format>image/png</dc:format>
     </rdf:Description>
